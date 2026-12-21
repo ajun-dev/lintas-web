@@ -1,0 +1,203 @@
+openapi: 3.1.0
+info:
+  title: Lintas Web Transit Network API
+  version: 1.0.0
+  description: >
+    Versioned static JSON contract governing the Indonesian urban rail network graph
+    (MRT Jakarta, KRL Commuter Line, LRT Jabodebek, Kereta Cepat Whoosh),
+    station departure schedules, 6-car occupancy telemetry, and operational advisories.
+servers:
+  - url: /api/v1
+    description: Versioned static JSON endpoint served by Lintas Web frontend
+paths:
+  /transit-network.json:
+    get:
+      operationId: getTransitNetwork
+      summary: Retrieve the complete Indonesian urban rail network graph and live station telemetry
+      responses:
+        "200":
+          description: Validated transit network payload
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/TransitNetworkResponse"
+        "404":
+          description: Transit network resource not found
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/ProblemDetails"
+        "500":
+          description: Unexpected network or schema failure
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/ProblemDetails"
+components:
+  schemas:
+    RailLineId:
+      type: string
+      enum: [MRT, KRL, LRT, Whoosh]
+    TransitNetworkResponse:
+      type: object
+      required: [version, updatedAtWib, lines, stations, edges, schedules]
+      properties:
+        version:
+          type: string
+          example: "1.0.0"
+        updatedAtWib:
+          type: string
+          example: "08:12 WIB"
+        lines:
+          type: array
+          items:
+            type: object
+            required:
+              [
+                id,
+                name,
+                shortName,
+                corridor,
+                color,
+                status,
+                statusLabel,
+                headwayMinutes,
+                advisory,
+              ]
+            properties:
+              id:
+                $ref: "#/components/schemas/RailLineId"
+              name:
+                type: string
+              shortName:
+                type: string
+              corridor:
+                type: string
+              color:
+                type: string
+              status:
+                type: string
+                enum: [normal, congested, disrupted]
+              statusLabel:
+                type: string
+              headwayMinutes:
+                type: integer
+                minimum: 1
+              advisory:
+                type: string
+        stations:
+          type: array
+          items:
+            type: object
+            required: [id, code, name, lines, isInterchange, x, y, platformInfo]
+            properties:
+              id:
+                type: string
+              code:
+                type: string
+              name:
+                type: string
+              lines:
+                type: array
+                items:
+                  $ref: "#/components/schemas/RailLineId"
+              isInterchange:
+                type: boolean
+              x:
+                type: number
+              y:
+                type: number
+              platformInfo:
+                type: string
+        edges:
+          type: array
+          items:
+            type: object
+            required: [from, to, line, durationMinutes, fareIdr, stops]
+            properties:
+              from:
+                type: string
+              to:
+                type: string
+              line:
+                $ref: "#/components/schemas/RailLineId"
+              durationMinutes:
+                type: integer
+                minimum: 1
+              fareIdr:
+                type: integer
+                minimum: 0
+                description: Exact integer IDR minor unit fare (ISO 4217)
+              stops:
+                type: integer
+                minimum: 0
+              isTransfer:
+                type: boolean
+              transferNote:
+                type: string
+              platformHint:
+                type: string
+        schedules:
+          type: object
+          additionalProperties:
+            type: object
+            required: [stationId, trainTitle, line, platformNote, cars, departures]
+            properties:
+              stationId:
+                type: string
+              trainTitle:
+                type: string
+              line:
+                $ref: "#/components/schemas/RailLineId"
+              platformNote:
+                type: string
+              cars:
+                type: array
+                items:
+                  type: object
+                  required: [carNumber, occupancyPercent]
+                  properties:
+                    carNumber:
+                      type: integer
+                      minimum: 1
+                      maximum: 6
+                    occupancyPercent:
+                      type: integer
+                      minimum: 0
+                      maximum: 100
+              departures:
+                type: array
+                items:
+                  type: object
+                  required:
+                    [id, line, destination, platform, departureTimeWib, etaMinutes]
+                  properties:
+                    id:
+                      type: string
+                    line:
+                      $ref: "#/components/schemas/RailLineId"
+                    destination:
+                      type: string
+                    platform:
+                      type: string
+                    departureTimeWib:
+                      type: string
+                    etaMinutes:
+                      type: integer
+                      minimum: 0
+    ProblemDetails:
+      type: object
+      description: RFC 9457 Problem Details for HTTP APIs
+      required: [type, title, status]
+      properties:
+        type:
+          type: string
+          format: uri
+        title:
+          type: string
+        status:
+          type: integer
+        detail:
+          type: string
+        instance:
+          type: string

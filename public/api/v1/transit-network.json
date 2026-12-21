@@ -1,0 +1,664 @@
+{
+  "version": "1.0.0",
+  "updatedAtWib": "08:12 WIB",
+  "lines": [
+    {
+      "id": "MRT",
+      "name": "MRT Jakarta Utara–Selatan",
+      "shortName": "MRT",
+      "corridor": "Lebak Bulus Grab ↔ Bundaran HI",
+      "color": "#0052A5",
+      "status": "normal",
+      "statusLabel": "Normal",
+      "headwayMinutes": 5,
+      "advisory": "Seluruh 13 stasiun beroperasi normal. Eskalator Pintu B Dukuh Atas beroperasi penuh."
+    },
+    {
+      "id": "KRL",
+      "name": "KRL Commuter Line Bogor–Kota",
+      "shortName": "KRL",
+      "corridor": "Bogor ↔ Manggarai ↔ Jakarta Kota",
+      "color": "#C81E1E",
+      "status": "congested",
+      "statusLabel": "Padat (+6 mnt)",
+      "headwayMinutes": 8,
+      "advisory": "Antrean pergantian peron di Stasiun Manggarai menyebabkan keterlambatan rata-rata 6 menit menuju Sudirman."
+    },
+    {
+      "id": "LRT",
+      "name": "LRT Jabodebek Lin Cibubur & Bekasi",
+      "shortName": "LRT",
+      "corridor": "Dukuh Atas ↔ Cawang ↔ Halim",
+      "color": "#B45309",
+      "status": "normal",
+      "statusLabel": "Normal",
+      "headwayMinutes": 7,
+      "advisory": "Seluruh rangkaian berjalan sesuai jadwal. Transfer ke Stasiun Halim lancar melalui jembatan penghubung."
+    },
+    {
+      "id": "Whoosh",
+      "name": "Kereta Cepat Jakarta–Bandung",
+      "shortName": "Whoosh",
+      "corridor": "Halim ↔ Padalarang ↔ Tegalluar",
+      "color": "#0F6E56",
+      "status": "normal",
+      "statusLabel": "Normal",
+      "headwayMinutes": 30,
+      "advisory": "Kereta feeder KAI dari Padalarang ke Stasiun Bandung terhubung tepat waktu."
+    }
+  ],
+  "stations": [
+    {
+      "id": "lebak-bulus",
+      "code": "LBB",
+      "name": "Lebak Bulus Grab",
+      "lines": ["MRT"],
+      "isInterchange": false,
+      "x": 150,
+      "y": 540,
+      "labelDx": 18,
+      "labelDy": 4,
+      "platformInfo": "Peron 1 arah Bundaran HI · Akses Park & Ride Selatan"
+    },
+    {
+      "id": "fatmawati",
+      "code": "FTM",
+      "name": "Fatmawati Indomaret",
+      "lines": ["MRT"],
+      "isInterchange": false,
+      "x": 150,
+      "y": 475,
+      "labelDx": -18,
+      "labelDy": 4,
+      "labelAnchor": "end",
+      "platformInfo": "Peron 1 arah Bundaran HI · Peron 2 arah Lebak Bulus"
+    },
+    {
+      "id": "blok-m",
+      "code": "BLM",
+      "name": "Blok M BCA",
+      "lines": ["MRT"],
+      "isInterchange": false,
+      "x": 150,
+      "y": 410,
+      "labelDx": -18,
+      "labelDy": 4,
+      "labelAnchor": "end",
+      "platformInfo": "Peron 1 arah Bundaran HI · Koneksi Terminal Blok M"
+    },
+    {
+      "id": "senayan",
+      "code": "SNY",
+      "name": "Senayan Mastercard",
+      "lines": ["MRT"],
+      "isInterchange": false,
+      "x": 220,
+      "y": 350,
+      "labelDx": -18,
+      "labelDy": 4,
+      "labelAnchor": "end",
+      "platformInfo": "Peron 1 arah Bundaran HI · Pintu A arah FX Sudirman"
+    },
+    {
+      "id": "bendungan-hilir",
+      "code": "BNH",
+      "name": "Bendungan Hilir",
+      "lines": ["MRT"],
+      "isInterchange": false,
+      "x": 220,
+      "y": 295,
+      "labelDx": -18,
+      "labelDy": 4,
+      "labelAnchor": "end",
+      "platformInfo": "Peron bawah tanah · Akses Sudirman Tengah"
+    },
+    {
+      "id": "dukuh-atas",
+      "code": "DKA",
+      "name": "Dukuh Atas BNI",
+      "lines": ["MRT", "LRT", "KRL"],
+      "isInterchange": true,
+      "x": 220,
+      "y": 230,
+      "labelDx": 24,
+      "labelDy": -16,
+      "platformInfo": "Hub Integrasi MRT, LRT Dukuh Atas & Terowongan Kendal ke KRL Sudirman"
+    },
+    {
+      "id": "bundaran-hi",
+      "code": "BHI",
+      "name": "Bundaran HI",
+      "lines": ["MRT"],
+      "isInterchange": false,
+      "x": 220,
+      "y": 115,
+      "labelDx": 18,
+      "labelDy": 4,
+      "platformInfo": "Stasiun terminus MRT Utara–Selatan · Pintu Thamrin"
+    },
+    {
+      "id": "tanah-abang",
+      "code": "THB",
+      "name": "Tanah Abang",
+      "lines": ["KRL"],
+      "isInterchange": false,
+      "x": 110,
+      "y": 215,
+      "labelDx": 0,
+      "labelDy": -18,
+      "labelAnchor": "middle",
+      "platformInfo": "Hub KRL Rangkasbitung & Lingkar Cikarang"
+    },
+    {
+      "id": "sudirman",
+      "code": "SUD",
+      "name": "Sudirman",
+      "lines": ["KRL"],
+      "isInterchange": false,
+      "x": 335,
+      "y": 245,
+      "labelDx": 0,
+      "labelDy": 24,
+      "labelAnchor": "middle",
+      "platformInfo": "Peron 1 Tanah Abang · Peron 2 Manggarai · Jalan 3 mnt ke MRT Dukuh Atas"
+    },
+    {
+      "id": "jakarta-kota",
+      "code": "JAK",
+      "name": "Jakarta Kota",
+      "lines": ["KRL"],
+      "isInterchange": false,
+      "x": 455,
+      "y": 85,
+      "labelDx": 18,
+      "labelDy": 4,
+      "platformInfo": "Stasiun terminus KRL Lin Bogor · Kawasan Kota Tua"
+    },
+    {
+      "id": "manggarai",
+      "code": "MRI",
+      "name": "Manggarai",
+      "lines": ["KRL"],
+      "isInterchange": true,
+      "x": 455,
+      "y": 245,
+      "labelDx": 22,
+      "labelDy": -12,
+      "platformInfo": "Hub Sentral KRL · Peron 6–7 Lingkar · Peron 10–13 Lin Bogor"
+    },
+    {
+      "id": "pasar-minggu",
+      "code": "PSM",
+      "name": "Pasar Minggu",
+      "lines": ["KRL"],
+      "isInterchange": false,
+      "x": 455,
+      "y": 410,
+      "labelDx": 18,
+      "labelDy": 4,
+      "platformInfo": "Peron 1 arah Manggarai · Peron 2 arah Depok & Bogor"
+    },
+    {
+      "id": "depok-baru",
+      "code": "DPB",
+      "name": "Depok Baru",
+      "lines": ["KRL"],
+      "isInterchange": false,
+      "x": 455,
+      "y": 490,
+      "labelDx": 18,
+      "labelDy": 4,
+      "platformInfo": "Akses Terminal Margonda · Jalur Lin Bogor"
+    },
+    {
+      "id": "bogor",
+      "code": "BOO",
+      "name": "Bogor",
+      "lines": ["KRL"],
+      "isInterchange": false,
+      "x": 455,
+      "y": 565,
+      "labelDx": 18,
+      "labelDy": 4,
+      "platformInfo": "Stasiun terminus Selatan Lin Bogor · Pintu Alun-Alun"
+    },
+    {
+      "id": "rasuna-said",
+      "code": "RSN",
+      "name": "Rasuna Said",
+      "lines": ["LRT"],
+      "isInterchange": false,
+      "x": 345,
+      "y": 340,
+      "labelDx": 0,
+      "labelDy": 24,
+      "labelAnchor": "middle",
+      "platformInfo": "Koridor Kuningan · Peron 1 Dukuh Atas · Peron 2 Cawang"
+    },
+    {
+      "id": "cawang",
+      "code": "CWG",
+      "name": "Cawang",
+      "lines": ["LRT"],
+      "isInterchange": true,
+      "x": 560,
+      "y": 340,
+      "labelDx": 0,
+      "labelDy": -18,
+      "labelAnchor": "middle",
+      "platformInfo": "Hub percabangan LRT Cibubur & Bekasi menuju Halim"
+    },
+    {
+      "id": "halim",
+      "code": "HLM",
+      "name": "Halim",
+      "lines": ["LRT", "Whoosh"],
+      "isInterchange": true,
+      "x": 640,
+      "y": 405,
+      "labelDx": 0,
+      "labelDy": 30,
+      "labelAnchor": "middle",
+      "platformInfo": "Hub Integrasi LRT Jabodebek & Kereta Cepat Whoosh Jakarta–Bandung"
+    },
+    {
+      "id": "padalarang",
+      "code": "PDL",
+      "name": "Padalarang",
+      "lines": ["Whoosh"],
+      "isInterchange": false,
+      "x": 745,
+      "y": 405,
+      "labelDx": 0,
+      "labelDy": -18,
+      "labelAnchor": "middle",
+      "platformInfo": "Koneksi langsung KA Feeder 18 menit ke Stasiun Bandung"
+    },
+    {
+      "id": "tegalluar",
+      "code": "TGL",
+      "name": "Tegalluar",
+      "lines": ["Whoosh"],
+      "isInterchange": false,
+      "x": 845,
+      "y": 405,
+      "labelDx": 0,
+      "labelDy": 24,
+      "labelAnchor": "middle",
+      "platformInfo": "Stasiun terminus Timur Kereta Cepat Whoosh"
+    }
+  ],
+  "edges": [
+    {
+      "from": "lebak-bulus",
+      "to": "fatmawati",
+      "line": "MRT",
+      "durationMinutes": 4,
+      "fareIdr": 3000,
+      "stops": 1,
+      "platformHint": "Peron 1 arah Bundaran HI"
+    },
+    {
+      "from": "fatmawati",
+      "to": "blok-m",
+      "line": "MRT",
+      "durationMinutes": 7,
+      "fareIdr": 3000,
+      "stops": 3,
+      "platformHint": "Peron 1 arah Bundaran HI"
+    },
+    {
+      "from": "blok-m",
+      "to": "senayan",
+      "line": "MRT",
+      "durationMinutes": 5,
+      "fareIdr": 3000,
+      "stops": 2,
+      "platformHint": "Peron 1 arah Bundaran HI"
+    },
+    {
+      "from": "senayan",
+      "to": "bendungan-hilir",
+      "line": "MRT",
+      "durationMinutes": 4,
+      "fareIdr": 1500,
+      "stops": 2,
+      "platformHint": "Peron 1 arah Bundaran HI"
+    },
+    {
+      "from": "bendungan-hilir",
+      "to": "dukuh-atas",
+      "line": "MRT",
+      "durationMinutes": 4,
+      "fareIdr": 1500,
+      "stops": 2,
+      "platformHint": "Peron 1 arah Bundaran HI"
+    },
+    {
+      "from": "dukuh-atas",
+      "to": "bundaran-hi",
+      "line": "MRT",
+      "durationMinutes": 4,
+      "fareIdr": 3000,
+      "stops": 1,
+      "platformHint": "Peron 1 arah Bundaran HI"
+    },
+
+    {
+      "from": "tanah-abang",
+      "to": "sudirman",
+      "line": "KRL",
+      "durationMinutes": 8,
+      "fareIdr": 3000,
+      "stops": 2,
+      "platformHint": "Peron 2 arah Manggarai"
+    },
+    {
+      "from": "dukuh-atas",
+      "to": "sudirman",
+      "line": "KRL",
+      "durationMinutes": 4,
+      "fareIdr": 0,
+      "stops": 0,
+      "isTransfer": true,
+      "transferNote": "Jalan kaki 3–4 mnt via Terowongan Kendal"
+    },
+    {
+      "from": "sudirman",
+      "to": "manggarai",
+      "line": "KRL",
+      "durationMinutes": 7,
+      "fareIdr": 3000,
+      "stops": 1,
+      "platformHint": "Peron 2 arah Manggarai"
+    },
+    {
+      "from": "manggarai",
+      "to": "jakarta-kota",
+      "line": "KRL",
+      "durationMinutes": 18,
+      "fareIdr": 3000,
+      "stops": 6,
+      "platformHint": "Peron 10 arah Jakarta Kota"
+    },
+    {
+      "from": "manggarai",
+      "to": "pasar-minggu",
+      "line": "KRL",
+      "durationMinutes": 16,
+      "fareIdr": 3000,
+      "stops": 4,
+      "platformHint": "Peron 12 arah Bogor"
+    },
+    {
+      "from": "pasar-minggu",
+      "to": "depok-baru",
+      "line": "KRL",
+      "durationMinutes": 18,
+      "fareIdr": 1500,
+      "stops": 5,
+      "platformHint": "Peron 2 arah Bogor"
+    },
+    {
+      "from": "depok-baru",
+      "to": "bogor",
+      "line": "KRL",
+      "durationMinutes": 24,
+      "fareIdr": 1500,
+      "stops": 5,
+      "platformHint": "Peron 2 arah Bogor"
+    },
+
+    {
+      "from": "lebak-bulus",
+      "to": "pasar-minggu",
+      "line": "KRL",
+      "durationMinutes": 20,
+      "fareIdr": 3000,
+      "stops": 4,
+      "platformHint": "Koneksi koridor selatan menuju KRL Pasar Minggu"
+    },
+    {
+      "from": "pasar-minggu",
+      "to": "cawang",
+      "line": "LRT",
+      "durationMinutes": 11,
+      "fareIdr": 5000,
+      "stops": 2,
+      "platformHint": "Koneksi jalur timur menuju Stasiun LRT Cawang"
+    },
+
+    {
+      "from": "dukuh-atas",
+      "to": "rasuna-said",
+      "line": "LRT",
+      "durationMinutes": 9,
+      "fareIdr": 5000,
+      "stops": 3,
+      "platformHint": "Peron LRT 1 arah Cawang / Halim"
+    },
+    {
+      "from": "rasuna-said",
+      "to": "cawang",
+      "line": "LRT",
+      "durationMinutes": 12,
+      "fareIdr": 4000,
+      "stops": 4,
+      "platformHint": "Peron LRT 1 arah Cawang"
+    },
+    {
+      "from": "cawang",
+      "to": "halim",
+      "line": "LRT",
+      "durationMinutes": 8,
+      "fareIdr": 3000,
+      "stops": 1,
+      "platformHint": "Peron LRT 2 arah Halim / Jatimulya"
+    },
+
+    {
+      "from": "halim",
+      "to": "padalarang",
+      "line": "Whoosh",
+      "durationMinutes": 30,
+      "fareIdr": 175000,
+      "stops": 1,
+      "platformHint": "Peron Whoosh 1 arah Padalarang / Tegalluar"
+    },
+    {
+      "from": "padalarang",
+      "to": "tegalluar",
+      "line": "Whoosh",
+      "durationMinutes": 14,
+      "fareIdr": 50000,
+      "stops": 1,
+      "platformHint": "Peron Whoosh 1 arah Tegalluar"
+    }
+  ],
+  "schedules": {
+    "dukuh-atas": {
+      "stationId": "dukuh-atas",
+      "trainTitle": "MRT Arah Bundaran HI (Tiba dalam 2 mnt)",
+      "line": "MRT",
+      "platformNote": "Rekomendasi masuk di Gerbong 3 atau Gerbong 4 dekat eskalator tengah Peron 2.",
+      "cars": [
+        { "carNumber": 1, "occupancyPercent": 88 },
+        { "carNumber": 2, "occupancyPercent": 62 },
+        { "carNumber": 3, "occupancyPercent": 28 },
+        { "carNumber": 4, "occupancyPercent": 31 },
+        { "carNumber": 5, "occupancyPercent": 56 },
+        { "carNumber": 6, "occupancyPercent": 84 }
+      ],
+      "departures": [
+        {
+          "id": "dka-1",
+          "line": "MRT",
+          "destination": "MRT Arah Bundaran HI",
+          "platform": "Peron 2",
+          "departureTimeWib": "08:14 WIB",
+          "etaMinutes": 2
+        },
+        {
+          "id": "dka-2",
+          "line": "MRT",
+          "destination": "MRT Arah Lebak Bulus Grab",
+          "platform": "Peron 1",
+          "departureTimeWib": "08:18 WIB",
+          "etaMinutes": 6
+        },
+        {
+          "id": "dka-3",
+          "line": "LRT",
+          "destination": "LRT Arah Cawang / Halim",
+          "platform": "Peron LRT 1",
+          "departureTimeWib": "08:21 WIB",
+          "etaMinutes": 9
+        },
+        {
+          "id": "dka-4",
+          "line": "KRL",
+          "destination": "KRL Lingkar Cikarang via Manggarai",
+          "platform": "Sudirman Peron 2",
+          "departureTimeWib": "08:16 WIB",
+          "etaMinutes": 4
+        },
+        {
+          "id": "dka-5",
+          "line": "KRL",
+          "destination": "KRL Arah Tanah Abang",
+          "platform": "Sudirman Peron 1",
+          "departureTimeWib": "08:22 WIB",
+          "etaMinutes": 10
+        },
+        {
+          "id": "dka-6",
+          "line": "Whoosh",
+          "destination": "Koneksi Whoosh via LRT Halim",
+          "platform": "Halim Gate 1",
+          "departureTimeWib": "09:00 WIB",
+          "etaMinutes": 48
+        }
+      ]
+    },
+    "lebak-bulus": {
+      "stationId": "lebak-bulus",
+      "trainTitle": "MRT Arah Bundaran HI (Berangkat 3 mnt lagi)",
+      "line": "MRT",
+      "platformNote": "Gerbong 2 dan Gerbong 3 paling lengang saat keberangkatan dari stasiun awal.",
+      "cars": [
+        { "carNumber": 1, "occupancyPercent": 52 },
+        { "carNumber": 2, "occupancyPercent": 24 },
+        { "carNumber": 3, "occupancyPercent": 26 },
+        { "carNumber": 4, "occupancyPercent": 45 },
+        { "carNumber": 5, "occupancyPercent": 64 },
+        { "carNumber": 6, "occupancyPercent": 78 }
+      ],
+      "departures": [
+        {
+          "id": "lbb-1",
+          "line": "MRT",
+          "destination": "MRT Arah Bundaran HI",
+          "platform": "Peron 1",
+          "departureTimeWib": "08:15 WIB",
+          "etaMinutes": 3
+        },
+        {
+          "id": "lbb-2",
+          "line": "MRT",
+          "destination": "MRT Arah Bundaran HI (Berikutnya)",
+          "platform": "Peron 2",
+          "departureTimeWib": "08:20 WIB",
+          "etaMinutes": 8
+        },
+        {
+          "id": "lbb-3",
+          "line": "MRT",
+          "destination": "MRT Arah Bundaran HI",
+          "platform": "Peron 1",
+          "departureTimeWib": "08:25 WIB",
+          "etaMinutes": 13
+        }
+      ]
+    },
+    "manggarai": {
+      "stationId": "manggarai",
+      "trainTitle": "KRL Lin Bogor Arah Jakarta Kota (Tiba 4 mnt)",
+      "line": "KRL",
+      "platformNote": "Gerbong tengah (Gerbong 4–5) memiliki antrean naik paling teratur di Peron 10.",
+      "cars": [
+        { "carNumber": 1, "occupancyPercent": 92 },
+        { "carNumber": 2, "occupancyPercent": 86 },
+        { "carNumber": 3, "occupancyPercent": 68 },
+        { "carNumber": 4, "occupancyPercent": 39 },
+        { "carNumber": 5, "occupancyPercent": 42 },
+        { "carNumber": 6, "occupancyPercent": 89 }
+      ],
+      "departures": [
+        {
+          "id": "mri-1",
+          "line": "KRL",
+          "destination": "KRL Arah Jakarta Kota",
+          "platform": "Peron 10",
+          "departureTimeWib": "08:16 WIB",
+          "etaMinutes": 4
+        },
+        {
+          "id": "mri-2",
+          "line": "KRL",
+          "destination": "KRL Arah Sudirman / Tanah Abang",
+          "platform": "Peron 6",
+          "departureTimeWib": "08:19 WIB",
+          "etaMinutes": 7
+        },
+        {
+          "id": "mri-3",
+          "line": "KRL",
+          "destination": "KRL Arah Depok / Bogor",
+          "platform": "Peron 12",
+          "departureTimeWib": "08:23 WIB",
+          "etaMinutes": 11
+        }
+      ]
+    },
+    "halim": {
+      "stationId": "halim",
+      "trainTitle": "Kereta Cepat Whoosh G1015 Arah Padalarang & Tegalluar",
+      "line": "Whoosh",
+      "platformNote": "Gerbang boarding dibuka 30 menit sebelum keberangkatan di Lantai 2.",
+      "cars": [
+        { "carNumber": 1, "occupancyPercent": 48 },
+        { "carNumber": 2, "occupancyPercent": 34 },
+        { "carNumber": 3, "occupancyPercent": 29 },
+        { "carNumber": 4, "occupancyPercent": 58 },
+        { "carNumber": 5, "occupancyPercent": 63 },
+        { "carNumber": 6, "occupancyPercent": 44 }
+      ],
+      "departures": [
+        {
+          "id": "hlm-1",
+          "line": "Whoosh",
+          "destination": "Whoosh G1015 → Padalarang & Tegalluar",
+          "platform": "Peron 1",
+          "departureTimeWib": "08:45 WIB",
+          "etaMinutes": 33
+        },
+        {
+          "id": "hlm-2",
+          "line": "LRT",
+          "destination": "LRT Arah Cawang & Dukuh Atas",
+          "platform": "Peron LRT 1",
+          "departureTimeWib": "08:17 WIB",
+          "etaMinutes": 5
+        },
+        {
+          "id": "hlm-3",
+          "line": "Whoosh",
+          "destination": "Whoosh G1017 → Padalarang & Tegalluar",
+          "platform": "Peron 2",
+          "departureTimeWib": "09:15 WIB",
+          "etaMinutes": 63
+        }
+      ]
+    }
+  }
+}
